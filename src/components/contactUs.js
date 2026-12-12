@@ -1,53 +1,27 @@
 import React from 'react';
-import Typography from "@material-ui/core/Typography";
 import '../styles/contactUs.scss';
-import { makeStyles } from '@material-ui/core/styles';
+import Resume from '../files/resume.pdf';
 
 function ContactUs({ ele }) {
-
-  const useStyles = makeStyles(theme => ({
-    wrapper: {
-      backgroundColor: '#fff',
-      display: 'flex',
-      flexDirection: 'column',
-      padding: '50px 70px',
-      [theme.breakpoints.down('sm')]: {
-        padding: '25px 20px',
-        minHeight: '60vh',
-      },
-    }
-  }));
-
-  const classes = useStyles();
-
   return (
-    <Typography ref={ele} component="div" classes={{root: classes.wrapper}} >
-      <div className="content">
-        <div className="contact-us-intro"><i>Lets join forces for collaborative design excellence.</i></div>
-        <div className="links-wrapper">
-          <div className="content-left">
-            <div className="email-text">
-              You can email me on
-            </div>
-            <div className="email">
-              <a href="mailto:dhanashree.gaikwad17@gmail.com">
-                dhanashree.gaikwad17@gmail.com
-              </a>
-            </div>
-          </div>
-          <div className="content-right">
-            <div className="connect-text">
-              I'll be happy to connect
-            </div>
-            <ul>
-              <li><a href="https://www.linkedin.com/in/dhanashree-chatrani-76443753/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              {/* <li><a href="https://twitter.com/artberrys" target="_blank" rel="noopener noreferrer">Twitter</a></li>
-              <li><a href="https://www.behance.net/Dhanashree" target="_blank" rel="noopener noreferrer">Behance</a></li> */}
-            </ul>
-          </div>
-        </div>
+    <section ref={ele} id="connect" className="contact-section" aria-labelledby="contact-title">
+      <p className="contact-eyebrow">PRODUCT AND TEAM LEADERSHIP</p>
+      <h2 id="contact-title" aria-label="Hire me to build, lead, and ship your next chapter.">
+        Hire me to <span>build</span>, lead, and ship your next chapter.
+      </h2>
+      <div className="contact-links">
+        <a className="contact-email" href="mailto:dhanashree.gaikwad17@gmail.com">
+          dhanashree.gaikwad17@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/dhanashree-chatrani-76443753/" target="_blank" rel="noopener noreferrer">
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+        <a href={Resume} download="dhanashree_chatrani_resume">
+          Resume (PDF) <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </Typography>
+      <p className="copyright">© 2026 Dhanashree Chatrani</p>
+    </section>
   );
 }
 

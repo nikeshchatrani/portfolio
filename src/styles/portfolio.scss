@@ -1,65 +1,198 @@
 .portfolio-wrapper {
-    position: relative;
-    .portfolio-title {
-        display: flex;
-        align-items: stretch;
-        justify-content: center;
-        margin-top: 18px;
-        margin-bottom: 45px;
-        font-size: 40px;
-        color: #525252;
-        line-height: 60px;
-        font-weight: 500;
+  padding: 104px 56px 112px;
+  background-color: var(--color-sage);
+
+  .portfolio-content {
+    width: min(100%, 1320px);
+    margin: 0 auto;
+  }
+
+  .portfolio-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+
+  .section-eyebrow {
+    margin-bottom: 14px;
+    color: var(--color-muted);
+  }
+
+  .portfolio-title {
+    max-width: 760px;
+    margin: 0;
+    color: var(--color-ink);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(34px, 4vw, 56px);
+    font-weight: 700;
+    letter-spacing: -1.7px;
+    line-height: 1.06;
+  }
+
+  .portfolio-intro {
+    max-width: 420px;
+    margin: 0 0 4px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .earlier-work-heading {
+    margin-top: 104px;
+  }
+
+  .case-study-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .current-role-card {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.55fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    padding: 38px 40px;
+    border-radius: 20px;
+    background-color: var(--color-ink);
+    color: var(--color-white);
+
+    span {
+      color: var(--color-accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      line-height: 1.6;
     }
 
-    .portfolio-container {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0 70px;
-        .project-wrapper {
-            display: flex;
-            width: 100%;
-            margin-bottom: 50px;
-            .project-content {
-                display: flex;
-                flex-grow: 1;
-                width: 100%;
-            }
-            &:nth-child(even) {
-                .project-image-wrapper {
-                    justify-content: flex-end;
-                }
-            }
-            .project-image-wrapper {
-                display: flex;
-                width: 100%;
-                justify-content: flex-start;
-                a {
-                    display: flex;
-                    border-radius: 31px;
-                    box-shadow: 0 20px 40px hsla(0, 0, 32%, 0.34);
-                    img {
-                        height: 298px;
-                        width: 806px;
-                    }
-                }
-            }
-        }
+    p {
+      max-width: 780px;
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(22px, 2.8vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.8px;
+      line-height: 1.25;
     }
-    @media screen and (max-width: 800px) {
-        .portfolio-container {
-            padding: 0 20px;
-            .project-wrapper {
-                .project-image-wrapper a img {
-                    width: 100%;
-                    height: auto;
-                }
-            }
-        }
-        .portfolio-title {
-            font-size: 20px;
-            line-height: 30px;
-        }
+  }
+
+  .case-study-card {
+    min-width: 0;
+    min-height: 274px;
+    border-radius: 20px;
+    background-color: var(--color-white);
+    transition: background-color 200ms ease, transform 200ms ease;
+
+    &:hover,
+    &:focus-within {
+      transform: translateY(-3px);
+      background-color: var(--color-accent);
     }
+  }
+
+  .case-study-link {
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .case-study-category {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .case-study-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .case-study-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+
+  .case-study-description {
+    margin-top: 10px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .case-study-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .portfolio-wrapper {
+    padding: 76px 24px 84px;
+
+    .portfolio-heading {
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .portfolio-title {
+      font-size: clamp(34px, 8vw, 48px);
+    }
+
+    .portfolio-intro {
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .earlier-work-heading {
+      margin-top: 76px;
+    }
+
+    .case-study-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .current-role-card {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 28px;
+    }
+
+    .case-study-card {
+      min-height: 245px;
+    }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .portfolio-wrapper {
+    padding-right: 20px;
+    padding-left: 20px;
+
+    .case-study-link {
+      padding: 24px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-wrapper .case-study-card {
+    transition: none;
+  }
 }

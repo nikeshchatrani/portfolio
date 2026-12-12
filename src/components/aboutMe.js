@@ -1,52 +1,53 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import '../styles/about-me.scss';
 import aboutMe from '../img/aboutMe.png';
-import Typography from "@material-ui/core/Typography";
-import { makeStyles } from '@material-ui/core/styles';
-import Img from 'react-cool-img';
-import { Link } from 'react-router-dom';
+import Resume from '../files/resume.pdf';
 
-function AboutMe({ele}) {
-
-  const useStyles = makeStyles(theme => ({
-    wrapper: {
-      backgroundColor: '#fff',
-      paddingTop: '64px',
-      display: 'flex',
-      position: 'relative',
-      overflow: 'hidden',
-      [theme.breakpoints.down('md')]: {
-        paddingLeft: 0,
-        paddingTop: 40,
-      },
-      [theme.breakpoints.down('sm')]: {
-        paddingLeft: 0,
-        paddingTop: 0,
-      },
-    },
-  }));
-
-  const classes = useStyles();
-
-    return (
-        <Typography ref={ele} component="div"  classes={{root: classes.wrapper}} >
-          <div className="content-wrapper">
-            <div className="about-me-wrapper">
-                <h1 className="about-heading" style={{color: "#2293a3", fontWeight: '600'}}>
-                  Design is how it works.
-                </h1>
-                <p className="about-description">
-                Hello! I am <b>Dhanashree Chatrani, User Experience Designer</b>. Creating enhanced user experience that prioritize human needs while driving increased conversion rates for businesses.</p>
-                <div
-                    className="scrollOption"><Link to="/my-work">Check my work</Link>
-                </div>
-            </div>
-            <div className="intro-image-wrapper">
-              <Img src={aboutMe} alt={'about-me'} />
-            </div>
+function AboutMe({ ele }) {
+  return (
+    <section ref={ele} className="hero-section" aria-labelledby="hero-heading">
+      <div className="hero-copy">
+        <p className="hero-eyebrow">
+          PRODUCT AND DESIGN LEADER <span aria-hidden="true">·</span> PRODUCT OWNER <span aria-hidden="true">·</span> TEAM BUILDER
+        </p>
+        <h1 id="hero-heading">
+          Products people trust,
+          <span>teams that build them.</span>
+        </h1>
+        <p className="hero-description">
+          I build products and teams that turn complex problems into AI-native
+          experiences that ship. With 14+ years in product design, I bring
+          strategy, customer insight, and delivery together.
+        </p>
+        <div className="hero-actions">
+          <Link className="primary-action" to="/my-work">
+            See my work <span aria-hidden="true">↓</span>
+          </Link>
+          <a className="secondary-action" href={Resume} download="dhanashree_chatrani_resume">
+            Resume <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <div className="hero-visual">
+        <div className="hero-card">
+          <div className="portrait-frame">
+            <img className="hero-portrait" src={aboutMe} alt="Dhanashree Chatrani" />
           </div>
-        </Typography>
-    );
+          <p className="portrait-name">Dhanashree Chatrani</p>
+          <p className="portrait-role">Product and Design Leader</p>
+        </div>
+        <div className="availability-card">
+          <span className="status-dot" aria-hidden="true" />
+          <span>
+            <strong>Open to new roles</strong>
+            <small>Director-level product and design</small>
+          </span>
+        </div>
+        <span className="experience-note">14+ years building better experiences</span>
+      </div>
+    </section>
+  );
 }
 
 export default AboutMe;

@@ -6,7 +6,7 @@ import ViewDetails from './viewDetails';
 import MoreAboutMe from './moreAboutMe';
 
 function App() {
-  const font =  "'Open Sans', sans-serif";
+  const font = "'Inter', sans-serif";
   const theme = createMuiTheme({
     typography: {
       fontFamily: font,

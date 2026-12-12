@@ -1,0 +1,426 @@
+.company-band {
+  overflow: hidden;
+  padding: 22px 0;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.company-track,
+.company-list {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.company-track {
+  animation: company-scroll 38s linear infinite;
+}
+
+.company-list {
+  gap: 38px;
+  padding-right: 38px;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 38px;
+    white-space: nowrap;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  i {
+    color: var(--color-accent);
+    font-size: 14px;
+    font-style: normal;
+  }
+}
+
+@keyframes company-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.impact-section {
+  width: min(100% - 112px, 1320px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+
+  .impact-item {
+    min-height: 128px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px 36px;
+
+    & + .impact-item {
+      border-left: 1px solid var(--color-line);
+    }
+
+    strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+
+    span {
+      max-width: 290px;
+      margin-top: 6px;
+      color: var(--color-muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
+}
+
+.leadership-section,
+.markets-section {
+  width: min(100% - 112px, 1320px);
+  margin: 0 auto;
+  padding: 104px 0 96px;
+
+  .section-eyebrow {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+  }
+
+  h2 {
+    max-width: 900px;
+    margin: 14px 0 40px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(36px, 4.5vw, 62px);
+    font-weight: 700;
+    letter-spacing: -1.8px;
+    line-height: 1.04;
+  }
+}
+
+.leadership-list {
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.leadership-row {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(300px, 0.9fr);
+  align-items: center;
+  gap: 32px;
+  padding: 30px 0;
+  border-top: 1px solid var(--color-ink);
+
+  .leadership-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
+
+  .leadership-number {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  p {
+    max-width: 580px;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+.voices-section {
+  padding: 104px 56px 112px;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+
+  > .section-eyebrow,
+  .featured-quote,
+  .customer-quotes {
+    width: min(100%, 1320px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  > .section-eyebrow {
+    margin-top: 0;
+    color: var(--color-line);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+  }
+
+  .featured-quote {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 34px;
+    margin-bottom: 60px;
+  }
+
+  .quote-mark {
+    flex: none;
+    color: var(--color-accent);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 120px;
+    font-weight: 700;
+    line-height: 0.75;
+  }
+
+  blockquote {
+    margin: 0;
+  }
+
+  .featured-quote blockquote {
+    max-width: 1050px;
+  }
+
+  .featured-quote p {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  .featured-quote footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+    font-size: 15px;
+
+    &::before {
+      width: 40px;
+      height: 2px;
+      background-color: var(--color-accent);
+      content: "";
+    }
+  }
+
+  .customer-quotes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .customer-quote {
+    min-height: 205px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px;
+    border-radius: 18px;
+    background-color: #262626;
+
+    blockquote {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    figcaption {
+      color: var(--color-line);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
+}
+
+.markets-section {
+  padding-top: 104px;
+  padding-bottom: 112px;
+
+  h2 {
+    margin-bottom: 40px;
+  }
+
+  .markets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .market-card {
+    padding: 42px;
+    border-radius: 22px;
+
+    h3 {
+      margin: 0 0 18px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.65;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .market-overview {
+    background-color: var(--color-sage);
+  }
+
+  .market-skills {
+    background-color: var(--color-accent);
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding: 8px 14px;
+      border: 1px solid var(--color-ink);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .impact-section,
+  .leadership-section,
+  .markets-section {
+    width: calc(100% - 64px);
+  }
+
+  .leadership-row {
+    grid-template-columns: minmax(240px, 1fr) minmax(260px, 1fr);
+  }
+
+  .voices-section {
+    .customer-quotes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .company-band {
+    padding: 16px 0;
+  }
+
+  .company-list {
+    gap: 24px;
+    padding-right: 24px;
+
+    span {
+      gap: 24px;
+      font-size: 16px;
+    }
+  }
+
+  .impact-section,
+  .leadership-section,
+  .markets-section {
+    width: calc(100% - 40px);
+  }
+
+  .impact-section {
+    grid-template-columns: 1fr;
+
+    .impact-item {
+      min-height: 104px;
+      padding: 18px 4px;
+
+      & + .impact-item {
+        border-top: 1px solid var(--color-line);
+        border-left: 0;
+      }
+
+      strong {
+        font-size: 28px;
+      }
+    }
+  }
+
+  .leadership-section,
+  .markets-section {
+    padding: 76px 0;
+
+    h2 {
+      margin-bottom: 30px;
+      font-size: clamp(36px, 9vw, 52px);
+    }
+  }
+
+  .leadership-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 0;
+
+    .leadership-heading {
+      gap: 16px;
+    }
+  }
+
+  .voices-section {
+    padding: 76px 20px;
+
+    .featured-quote {
+      gap: 12px;
+      margin-top: 28px;
+      margin-bottom: 42px;
+    }
+
+    .quote-mark {
+      font-size: 72px;
+    }
+
+    .featured-quote p {
+      font-size: 27px;
+    }
+
+    .customer-quotes {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .markets-section {
+    .markets-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .market-card {
+      padding: 30px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-track {
+    animation: none;
+  }
+}
