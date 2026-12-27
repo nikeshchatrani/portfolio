@@ -1,74 +1,74 @@
 import React from 'react';
-import Typography from '@material-ui/core/Typography';
 import '../styles/navigation.scss';
 import Resume from '../files/resume.pdf';
-import logo from '../img/logo.png';
-import resumeBtn from '../img/resume button.png';
-import Link from '@material-ui/core/Link';
-import { Link as RouterLink } from 'react-router-dom';
-import { makeStyles } from '@material-ui/core/styles';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
 
 function Navigation ({ showAboutMe = true }) {
-    const useStyles = makeStyles(theme => ({
-        link: {
-          fontWeight: 'bold',
-          fontSize: '40px',
-          color: '#000000',
-          height: '51px',
-          '&:hover': {
-            textDecoration: 'none'
-          },
-          '&:focus': {
-            outline: 0
-          },
-        },
-        logo: {
-          width: '99px',
-          height: '51px',
-          [theme.breakpoints.down('sm')]: {
-            height: 40,
-            width: 60,
-          }
-        },
-        wrapper: {
-          paddingTop: 34,
-          paddingLeft: 70,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          [theme.breakpoints.down('md')]: {
-            paddingLeft: 50
-          },
-          [theme.breakpoints.down('sm')]: {
-            paddingLeft: 20
-          }
-        }
-      }));
-      const classes = useStyles();
-    return <Typography
-              classes={{root: classes.wrapper}}
-              style={{ backgroundColor: '#fff'}}
-              component="div">
-        
-    <Link
-        href="/"
-        variant={'h4'}
-        classes={{
-            root: classes.link
-        }}>
-        <img className={classes.logo} src={logo} alt="DC"/>
-        </Link>
-        <div className='resume-wrapper'>
+  const location = useLocation();
+  const isAboutActive = location.pathname === '/more-about-me';
+  const isWorkActive = [
+    '/my-work',
+    '/ai-experiences',
+    '/erp-transformation',
+    '/purchase-cards',
+    '/bank-reconciliation'
+  ].includes(location.pathname) || location.pathname.startsWith('/view-details/');
+  const isLeadershipActive = location.pathname === '/leadership';
+
+  return (
+    <header className="site-header">
+      <RouterLink className="site-name" to="/#top" aria-label="Dhanashree Chatrani, home">
+        Dhanashree Chatrani<span>.</span>
+      </RouterLink>
+      <nav className="site-navigation" aria-label="Main navigation">
         <ul>
-            {showAboutMe &&
-                <li><RouterLink to="/more-about-me">About me</RouterLink></li>
-                } 
-            <li><RouterLink to="/my-work">My Work</RouterLink></li>
-            <li><RouterLink to="/contact-us">Contact</RouterLink></li>
-            <li><a href={Resume} download="dhanashree_chatrani_resume"><img src={resumeBtn} alt="Download resume" /></a></li>
+          {showAboutMe && (
+            <li>
+              <RouterLink
+                className={`page-link${isAboutActive ? ' active-nav-link' : ''}`}
+                data-label="About"
+                to="/more-about-me"
+                aria-current={isAboutActive ? 'page' : undefined}
+              >
+                About
+              </RouterLink>
+            </li>
+          )}
+          <li>
+            <RouterLink
+              className={`page-link${isWorkActive ? ' active-nav-link' : ''}`}
+              data-label="Work"
+              to="/my-work"
+              aria-current={isWorkActive ? 'page' : undefined}
+            >
+              Work
+            </RouterLink>
+          </li>
+          <li>
+            <RouterLink
+              className={`page-link${isLeadershipActive ? ' active-nav-link' : ''}`}
+              data-label="Leadership"
+              to="/leadership"
+              aria-current={isLeadershipActive ? 'page' : undefined}
+            >
+              Leadership
+            </RouterLink>
+          </li>
+          <li><RouterLink className="page-link" data-label="Contact" to="/contact-us">Contact</RouterLink></li>
+          <li>
+            <a className="resume-link" href={Resume} download="dhanashree_chatrani_resume">
+              Resume
+            </a>
+          </li>
+          <li>
+            <RouterLink className="talk-link" to="/contact-us">
+              Let's talk
+            </RouterLink>
+          </li>
         </ul>
-        </div>
-    </Typography>
+      </nav>
+    </header>
+  );
 }
 
 export default Navigation;

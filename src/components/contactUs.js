@@ -1,53 +1,29 @@
 import React from 'react';
-import Typography from "@material-ui/core/Typography";
 import '../styles/contactUs.scss';
-import { makeStyles } from '@material-ui/core/styles';
+
+const rotatingWords = ['build', 'lead', 'ship'];
 
 function ContactUs({ ele }) {
-
-  const useStyles = makeStyles(theme => ({
-    wrapper: {
-      backgroundColor: '#fff',
-      display: 'flex',
-      flexDirection: 'column',
-      padding: '50px 70px',
-      [theme.breakpoints.down('sm')]: {
-        padding: '25px 20px',
-        minHeight: '60vh',
-      },
-    }
-  }));
-
-  const classes = useStyles();
-
   return (
-    <Typography ref={ele} component="div" classes={{root: classes.wrapper}} >
-      <div className="content">
-        <div className="contact-us-intro"><i>Lets join forces for collaborative design excellence.</i></div>
-        <div className="links-wrapper">
-          <div className="content-left">
-            <div className="email-text">
-              You can email me on
-            </div>
-            <div className="email">
-              <a href="mailto:dhanashree.gaikwad17@gmail.com">
-                dhanashree.gaikwad17@gmail.com
-              </a>
-            </div>
-          </div>
-          <div className="content-right">
-            <div className="connect-text">
-              I'll be happy to connect
-            </div>
-            <ul>
-              <li><a href="https://www.linkedin.com/in/dhanashree-chatrani-76443753/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              {/* <li><a href="https://twitter.com/artberrys" target="_blank" rel="noopener noreferrer">Twitter</a></li>
-              <li><a href="https://www.behance.net/Dhanashree" target="_blank" rel="noopener noreferrer">Behance</a></li> */}
-            </ul>
-          </div>
-        </div>
+    <section ref={ele} id="connect" className="contact-section" aria-labelledby="contact-title">
+      <p className="contact-eyebrow">PRODUCT AND TEAM LEADERSHIP</p>
+      <h2 id="contact-title" aria-label="Hire me to build, lead, and ship your next chapter">
+        Hire me to{' '}
+        <span className="rotating-words">
+          {rotatingWords.map(word => <span key={word}>{word}</span>)}
+        </span>{' '}
+        your next chapter
+      </h2>
+      <div className="contact-links">
+        <a href="mailto:dhanashree.gaikwad17@gmail.com">
+          Let's connect
+        </a>
+        <a href="https://www.linkedin.com/in/dhanashree-chatrani-76443753/" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
       </div>
-    </Typography>
+      <p className="copyright">© 2026 Dhanashree Chatrani</p>
+    </section>
   );
 }
 

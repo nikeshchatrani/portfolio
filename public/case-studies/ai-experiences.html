@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Designing AI Experiences for People — Case study</title>
+<meta name="claude:search" content="Portfolio case study by a design leader on defining reusable patterns for AI features across four enterprise finance and procurement experiences: dashboards, vendor import, purchase orders and invoices. Editorial light layout with lime accent and illustrated generic product screens. Also known as AI product leadership, enterprise AI UX, copilot design system.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f4f1;--card:#fbfbf9;--ink:#16160f;--mut:#6a6a60;--line:#e1e1da;--lime:#c6f432;--limeink:#2b3a00;--blk:#16160f;--warn:#e8a33d;--bad:#d9534f;--ok:#3f9c63;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121310;--card:#1b1c18;--ink:#f1f1ea;--mut:#a0a095;--line:#2e2f29;--blk:#f1f1ea;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121310;--card:#1b1c18;--ink:#f1f1ea;--mut:#a0a095;--line:#2e2f29;--blk:#f1f1ea;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.k{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h1{font-size:clamp(34px,5.6vw,64px);line-height:1.05;letter-spacing:-.03em;margin:18px 0 22px;max-width:19ch}
+h2{font-size:clamp(28px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:12px 0 16px;max-width:20ch}
+h3{margin:0 0 6px;font-size:18px}p{margin:0 0 14px}.lead{font-size:20px;color:var(--mut);max-width:60ch}
+.mark{background:var(--lime);color:var(--limeink);padding:0 .15em;border-radius:4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:38px}
+.meta div{border-top:2px solid var(--ink);padding-top:10px;font-size:14px;color:var(--mut)}.meta b{display:block;color:var(--ink);font-size:15px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{color:var(--mut);font-size:15px;margin:0}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--limeink);font-weight:700;font-size:13px;margin-bottom:10px}
+.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;letter-spacing:.06em;padding:5px 8px;border-radius:6px;background:var(--line);margin:0 6px 8px 0}
+.tag.l{background:var(--lime);color:var(--limeink)}
+.split{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;margin-top:26px}
+.quote{font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:-.01em;border-left:4px solid var(--lime);padding-left:20px;margin:26px 0}
+/* mock screens */
+.scr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12px;box-shadow:0 14px 34px -22px rgba(0,0,0,.45);overflow-x:auto}
+.scr .bar{display:flex;gap:6px;margin-bottom:10px}.scr .bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);min-width:280px}
+.row:last-child{border:0}.dim{color:var(--mut)}
+.chip{font-size:11px;font-weight:600;padding:3px 7px;border-radius:99px;background:var(--line);white-space:nowrap}
+.chip.g{background:#d9f0e2;color:#1c6a3f}.chip.y{background:#fbe9c9;color:#8a5a0c}.chip.r{background:#f7d9d7;color:#9a2d29}.chip.p{background:var(--lime);color:var(--limeink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.kpis div{background:var(--bg);border-radius:8px;padding:8px}.kpis b{display:block;font-size:17px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:72px;margin:6px 0 10px}.bars span{flex:1;background:var(--ink);opacity:.82;border-radius:3px 3px 0 0}.bars span:nth-child(odd){background:var(--lime);opacity:1}
+.btn{display:inline-block;background:var(--blk);color:var(--bg);font-weight:600;padding:6px 11px;border-radius:7px;font-size:12px}.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sug{border:1px dashed var(--ink);border-radius:8px;padding:9px;margin-top:8px;background:color-mix(in srgb,var(--lime) 28%,transparent)}
+.ring{width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--warn) 78%,var(--line) 0);display:grid;place-items:center;flex:none}.ring b{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:13px}
+.steps{display:flex;gap:6px;margin-bottom:10px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.d{background:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.flow span{padding:8px 14px;border:1px solid var(--ink);border-radius:99px;font-size:14px;font-weight:600}.flow span.a{background:var(--lime);color:var(--limeink);border-color:var(--lime)}
+.stat{font-size:clamp(34px,5vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.note{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card);margin-top:30px}
+@property --p{syntax:'<number>';inherits:false;initial-value:78}
+.clip{position:relative;overflow:hidden}
+.clip:before{content:'● LIVE CLIP';position:absolute;top:8px;right:12px;font:700 9px/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--mut)}
+@keyframes k1{0%,6%{opacity:0;transform:translateY(8px)}12%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes k2{0%,18%{opacity:0;transform:translateY(8px)}24%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes k3{0%,30%{opacity:0;transform:translateY(8px)}36%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes k4{0%,42%{opacity:0;transform:translateY(8px)}48%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes k5{0%,60%{opacity:0;transform:translateY(8px)}66%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes out{0%,62%{opacity:1}66%,100%{opacity:0}}
+@keyframes hit{0%,52%{box-shadow:0 0 0 0 transparent}56%{box-shadow:0 0 0 4px var(--lime)}66%,100%{box-shadow:0 0 0 0 transparent}}
+@keyframes grow{0%{transform:scaleY(0)}14%,90%{transform:scaleY(1)}97%,100%{transform:scaleY(0)}}
+@keyframes ringk{0%,14%{--p:0}38%,90%{--p:78}97%,100%{--p:0}}
+@keyframes cur{0%{left:var(--x0);top:var(--y0);opacity:0}8%{opacity:1}44%,52%{left:var(--x1);top:var(--y1)}55%{transform:scale(.7)}60%{transform:scale(1)}82%{left:var(--x2);top:var(--y2);opacity:1}92%,100%{opacity:0}}
+@keyframes c1{0%,4%{opacity:0}8%,32%{opacity:1}38%,100%{opacity:0}}
+@keyframes c2{0%,36%{opacity:0}42%,60%{opacity:1}66%,100%{opacity:0}}
+@keyframes c3{0%,64%{opacity:0}70%,92%{opacity:1}98%,100%{opacity:0}}
+.t1{animation:k1 11s infinite both}.t2{animation:k2 11s infinite both}.t3{animation:k3 11s infinite both}.t4{animation:k4 11s infinite both}.t5{animation:k5 11s infinite both}.out{animation:out 11s infinite both}
+.hit{animation:hit 11s infinite;border-radius:7px}
+.clip .bars span{transform-origin:bottom;animation:grow 11s infinite both}
+.ring.an{background:conic-gradient(var(--warn) calc(var(--p)*1%),var(--line) 0);animation:ringk 11s infinite both}
+.cur{position:absolute;width:16px;height:18px;z-index:3;pointer-events:none;background:var(--ink);outline:1px solid var(--bg);clip-path:polygon(0 0,0 100%,30% 76%,50% 100%,66% 92%,46% 68%,82% 68%);left:var(--x0);top:var(--y0);animation:cur 11s infinite both}
+.cap{position:relative;height:22px;margin-top:10px}.cap span{position:absolute;left:0;top:0;margin:0}
+.cap .c1{animation:c1 11s infinite both}.cap .c2{animation:c2 11s infinite both}.cap .c3{animation:c3 11s infinite both}
+.steps i{position:relative}.steps i b{position:absolute;inset:0;background:var(--ink);border-radius:2px}
+@media (prefers-reduced-motion:reduce){.clip *{animation:none!important;opacity:1!important}.out,.cur,.cap{display:none!important}.clip .bars span{transform:none}}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .w{display:flex;gap:18px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font-size:14px;white-space:nowrap}nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--ink)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Page layout matched to the Leadership page. Product clips (.scr) keep their own styling. */
+:root{--lp-paper:#faf9f5;--lp-ink:#1b1b2a;--lp-mut:#5f6072;--lp-line:#e3e3ec;--lp-acc:#5b4fd6;--lp-accbg:#ecebfb}
+body{background:var(--lp-paper);color:var(--lp-ink);font-family:"Inter",sans-serif;font-size:16px;line-height:1.55}
+.w{max-width:960px;padding:0 20px;box-sizing:border-box}
+header.w{padding-top:36px;padding-bottom:8px}section{padding:44px 0 8px;border-top:0}
+.k{margin:0 0 8px;font:700 12px/1.5 "Inter",sans-serif;letter-spacing:.12em;color:var(--lp-acc)}
+h1{max-width:none;margin:0 0 16px;font-size:clamp(32px, 6vw, 52px);line-height:1.08;letter-spacing:-.02em}
+h2{max-width:none;margin:0 0 10px;font-size:clamp(24px, 4vw, 32px);line-height:1.15;letter-spacing:-.01em}
+h3{font-size:17px}.lead{max-width:720px;margin:0 0 10px;font-size:16px;color:var(--lp-mut)}header .lead{font-size:18px}
+.by{margin-top:14px;color:var(--lp-mut);font-size:14px}footer.by{margin-top:0;padding-top:40px;padding-bottom:60px}
+.meta{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
+.meta div,.card{padding:18px;border:1px solid var(--lp-line);border-radius:14px;background:#fff;color:var(--lp-mut)}
+.meta b{margin-bottom:6px;font-size:17px;color:var(--lp-acc)}
+.grid{gap:14px;margin-top:14px}.card h3{color:var(--lp-ink)}@media(min-width:721px){#role .grid{grid-template-columns:repeat(2,1fr)}}.split{gap:28px;margin-top:14px}.card p,section p.dim{color:var(--lp-mut)}
+.num{border-radius:12px;width:40px;height:40px;background:var(--lp-accbg);color:var(--lp-acc);font-weight:800;font-size:16px}
+section .tag:not(.cap *){padding:5px 10px;border-radius:99px;background:var(--lp-accbg);color:var(--lp-acc);font:700 12px/1.2 "Inter",sans-serif;letter-spacing:0}
+.quote{margin:0;padding:18px;border:1px solid var(--lp-line);border-radius:14px;background:#fff;font-size:20px;font-weight:600;line-height:1.3;letter-spacing:0}.quote .dim{font-weight:400;color:var(--lp-mut)}
+.stat{font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--lp-acc)}
+.flow span{border-color:var(--lp-line);background:#fff}.flow span.a{background:var(--lp-accbg);color:var(--lp-acc);border-color:transparent}
+.scr{color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.note{border-color:var(--lp-line);border-radius:14px;background:#fff;color:var(--lp-mut)}
+</style>
+<style>
+/* "‹ Back" link above the heading. */
+.back-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;padding:4px 0;border-radius:6px;color:inherit;font:600 14px/20px Inter,sans-serif;text-decoration:none}
+.back-link svg{width:8px;height:12px}
+.back-link:hover{opacity:.6}.back-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+</style>
+</head>
+<body>
+<header class="w">
+<a class="back-link" href="/my-work" target="_top"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
+<div class="k">AI product leadership · Enterprise software</div>
+<h1>Designing AI Experiences for People. Scaling Intelligence Across Products.</h1>
+<p class="lead">How I brought AI into the design and product process with Product and Engineering, and defined reusable patterns for AI features across product experiences.</p>
+<p class="by">Dhanashree Chatrani · Senior Manager, Product Engineering</p>
+<div class="meta">
+<div><b>Role</b>Product Design</div>
+<div><b>Scope</b>4 product experiences, 1 shared pattern system</div>
+<div><b>Led</b>Vision, principles, team, governance</div>
+<div><b>Domain</b>Finance, procurement, payables</div>
+</div>
+</header>
+
+<section id="role"><div class="w">
+<div class="k">My role</div>
+<h2>I set the direction, then built the machine to scale it</h2>
+<p class="lead">AI features were appearing product by product, each with its own chat box and its own rules. I evolved the focus beyond chat bots and treated AI as a design system problem.</p>
+<div class="grid">
+<div class="card"><span class="num">1</span><h3>Defined the vision</h3><p>Wrote the point of view: the assistant lives on the page, acts on the screen and leaves decisions with the person. Aligned product, engineering and executives behind it.</p></div>
+<div class="card"><span class="num">2</span><h3>Created the system</h3><p>Defined reusable patterns so any team can design an AI feature that feels like the same product.</p></div>
+<div class="card"><span class="num">3</span><h3>Led the practice</h3><p>Coached designers, ran critiques, set review gates for trust, accuracy and accessibility, and partnered with product on sequencing.</p></div>
+<div class="card"><span class="num">4</span><h3>Proved it with customers</h3><p>Prototyped across four workflows and validated early concepts with a real customer before committing roadmap.</p></div>
+</div>
+</div></section>
+
+<section id="problem"><div class="w">
+<div class="k">The problem</div>
+<h2>Finding things and typing things</h2>
+<p class="lead">Finance and procurement teams lose time in two places. Mornings go to a scavenger hunt across dashboards, spreadsheets and reports that disagree. The rest goes to repetitive entry.</p>
+<div class="split">
+<div class="quote">“I don’t want another place to ask questions. I want the page to already know.”<div class="dim" style="font-size:14px;margin-top:10px">Recurring theme from customer conversations</div></div>
+<div><div class="stat">2</div><p class="dim">time sinks: searching for what needs attention, and re-keying data that already exists in files and history.</p><div class="flow"><span>Search</span><span>Re-key</span><span>Check</span><span class="a">Decide</span></div></div>
+</div>
+</div></section>
+
+<section id="system"><div class="w">
+<div class="k">The system</div>
+<h2>Patterns that repeat in every experience</h2>
+<div class="grid">
+<div class="card"><span class="num">1</span><h3>Surface before asked</h3><p>The page opens on what matters for the role, ranked, instead of an empty prompt.</p><span class="tag" style="margin-top:12px">Needs attention · Recommendations</span></div>
+<div class="card"><span class="num">2</span><h3>Act on the page</h3><p>The assistant filters tables, opens records and fills forms, so an answer is a changed screen, not a paragraph.</p><span class="tag" style="margin-top:12px">“Show items pending my approval”</span></div>
+<div class="card"><span class="num">3</span><h3>Show confidence and reasons</h3><p>Every suggestion says how sure it is and why, so people know where to look closely.</p><span class="tag" style="margin-top:12px">Match score · Failed check explained</span></div>
+<div class="card"><span class="num">4</span><h3>Keep a person in charge</h3><p>Suggestions are accepted, edited or dismissed. Nothing is committed without a review step.</p><span class="tag" style="margin-top:12px">Editable draft · Final summary</span></div>
+<div class="card"><span class="num">5</span><h3>Learn from history</h3><p>Past records drive suggestions, so entry gets faster the more the system is used.</p><span class="tag" style="margin-top:12px">Line items · Account codes</span></div>
+</div>
+</div></section>
+
+<section id="insights"><div class="w">
+<div class="k">Experience 1 · Prototype validated with a customer</div>
+<h2>Insights: from searching to answering</h2>
+<div class="split">
+<div>
+<p><b>Before.</b> Open a dashboard, pull a pivot into a spreadsheet, compare reports, and still wonder which number is right.</p>
+<p><b>After.</b> The dashboard ranks what matters for the role, lets the user build a pivot in seconds, and answers plain-language requests.</p>
+<span class="tag l">SURFACE</span><span class="tag l">ACT</span><span class="tag l">SUGGEST</span>
+<p class="dim" style="font-size:14px">Role-ranked insights · Pivot builder pinned to the dashboard · Suggested prompts based on recent activity.</p>
+<p><b>Leadership call:</b> shipped this as a fast prototype to earn evidence for the pattern before investing in the full build. A customer’s first question: <i>“When will this be available for us?”</i></p>
+</div>
+<div class="scr clip" style="--x0:88%;--y0:104%;--x1:30%;--y1:82%;--x2:60%;--y2:92%"><i class="cur"></i><div class="bar"><i></i><i></i><i></i></div>
+<b style="font-size:14px">Hello Alex, here’s what needs review</b>
+<div class="kpis" style="margin-top:10px"><div><span class="dim">Open items</span><b>5</b></div><div><span class="dim">Budget used</span><b>68%</b></div><div><span class="dim">Cash</span><b>$12M</b></div></div>
+<div class="bars"><span style="height:40%"></span><span style="height:55%"></span><span style="height:35%"></span><span style="height:80%"></span><span style="height:50%"></span><span style="height:90%"></span><span style="height:62%"></span></div>
+<div class="row t1"><span>Approve budget amendment</span><span class="chip r">High</span></div>
+<div class="row t2"><span>Review variance by programme</span><span class="chip y">Medium</span></div>
+<div class="sug hit"><b>Assist</b> · Try: “What drives the variance?”</div>
+<div class="sug t5" style="margin-top:6px"><b>Answer</b> · +2.9% variance, driven by 2 programmes <span class="chip p">Filter applied</span></div>
+<div class="cap"><span class="c1 tag l">SURFACE · ranked for role</span><span class="c2 tag l">SUGGEST · next question</span><span class="c3 tag l">ACT · screen updates</span></div></div>
+</div>
+</div></section>
+
+<section id="vendors"><div class="w">
+<div class="k">Experience 2 · Prototype walkthrough</div>
+<h2>Vendors: import, clean and approve in a few clicks</h2>
+<div class="split">
+<div>
+<p>Onboarding hundreds of vendors meant manual mapping, matching and chasing. AI does the mapping and flags risk; a human approves.</p>
+<span class="tag l">SUGGEST</span><span class="tag l">EXPLAIN</span><span class="tag l">REVIEW</span>
+<p class="dim" style="font-size:14px"><b style="color:var(--ink)">Five-step import</b> with a confidence score on every column and document match. <b style="color:var(--ink)">Merge with evidence:</b> duplicates shown field by field. <b style="color:var(--ink)">Bulk action:</b> “12 vendors with expiring insurance” becomes one editable reminder.</p>
+</div>
+<div>
+<div class="scr clip" style="--x0:20%;--y0:104%;--x1:88%;--y1:84%;--x2:70%;--y2:100%"><i class="cur"></i><div class="steps"><i class="d"></i><i class="d"></i><i><b class="t1"></b></i><i><b class="t4"></b></i><i></i></div>
+<div class="row t1"><span>Vendor name → <b>Legal name</b></span><span class="chip g">98%</span></div>
+<div class="row t2"><span>Tax ID → <b>Tax number</b></span><span class="chip g">94%</span></div>
+<div class="row t3"><span>Cat. → <b>Category</b></span><span class="chip y">71%</span></div>
+<div class="row dim t4"><span>200 of 210 documents matched</span><span class="btn hit">Next</span></div>
+<div class="sug t5"><b>Final report</b> · 86 processed, 80 created, 6 merged</div>
+<div class="cap"><span class="c1 tag l">SUGGEST · column mapping</span><span class="c2 tag l">EXPLAIN · confidence</span><span class="c3 tag l">REVIEW · before commit</span></div></div>
+<div class="scr clip" style="margin-top:14px;--x0:20%;--y0:104%;--x1:16%;--y1:84%;--x2:60%;--y2:100%"><i class="cur"></i><div style="display:flex;gap:12px;align-items:center"><div class="ring an"><b>78%</b></div><div><b>Possible duplicate</b><div class="dim">Same tax number, similar contact name</div></div></div>
+<div class="row t2"><span>Vendor name</span><span class="chip y">Partial</span></div><div class="row t3"><span>Tax number</span><span class="chip g">Exact</span></div><div class="row t4"><span>Status</span><span class="chip r">No match</span></div>
+<div style="position:relative;height:34px;margin-top:12px"><span class="btn hit out">Merge</span> <span class="btn o out">Keep separate</span><span class="chip g t5" style="position:absolute;left:0;top:6px">Merged · history kept</span></div>
+<div class="cap" style="margin-top:12px"><span class="c1 tag l">EXPLAIN · why it matched</span><span class="c2 tag l">REVIEW · field by field</span><span class="c3 tag l">PERSON DECIDES</span></div></div>
+</div></div>
+</div></section>
+
+<section id="orders"><div class="w">
+<div class="k">Experience 3 · Prototype</div>
+<h2>Purchase orders: attention, answers, entry and approval</h2>
+<div class="split">
+<div>
+<p>The assistant appears at four moments in the order workflow, from spotting money that can be released to catching an overpriced line before approval.</p>
+<span class="tag l">SURFACE</span><span class="tag l">ACT</span><span class="tag l">SUGGEST</span><span class="tag l">EXPLAIN</span>
+<p class="dim" style="font-size:14px"><b style="color:var(--ink)">Needs attention</b> finds fully invoiced orders still holding funds. <b style="color:var(--ink)">Reporting by prompt</b> writes the summary. <b style="color:var(--ink)">Creation assistance</b> turns “office supplies” into editable lines. <b style="color:var(--ink)">Approval summary</b> flags a price 11% above the last purchase.</p>
+</div>
+<div class="scr clip" style="--x0:90%;--y0:104%;--x1:22%;--y1:84%;--x2:50%;--y2:100%"><i class="cur"></i><b style="font-size:13px">Orders requiring attention</b> <span class="chip p">3 ready to close</span>
+<div class="row t1"><span>PO-1001 · Supplier A</span><span class="chip g">100% invoiced</span></div>
+<div class="row t2"><span>PO-1002 · Supplier B</span><span class="chip g">100% invoiced</span></div>
+<div class="row t3"><span>PO-1003 · Supplier C</span><span class="chip g">100% invoiced</span></div>
+<div class="sug"><b>Approval summary</b><br>Line 2 is 11% above the last purchase. <span class="btn hit out" style="margin-top:6px">Approve</span> <span class="btn o out">Send back</span><span class="chip g t5">Approved · routed to buyer</span></div>
+<div class="cap"><span class="c1 tag l">SURFACE · needs attention</span><span class="c2 tag l">EXPLAIN · price flag</span><span class="c3 tag l">REVIEW · approve or send back</span></div></div>
+</div>
+</div></section>
+
+<section id="invoices"><div class="w">
+<div class="k">Experience 4 · Planned for the next payables release</div>
+<h2>Payables: invoices that fill themselves in</h2>
+<div class="split">
+<div>
+<p>Here the assistant goes beyond chat. It updates tables, applies filters and surfaces results that can be acted on right away.</p>
+<span class="tag l">ACT</span><span class="tag l">EXPLAIN</span><span class="tag l">SUGGEST</span><span class="tag l">REVIEW</span>
+<p class="dim" style="font-size:14px"><b style="color:var(--ink)">Compliance summary</b> lists every policy check and explains the one that failed. <b style="color:var(--ink)">Document capture</b> pre-fills the form; fields under 45% confidence are held for a person. <b style="color:var(--ink)">Line matching</b> proposes accounts from vendor history.</p>
+</div>
+<div class="scr clip" style="--x0:90%;--y0:104%;--x1:22%;--y1:78%;--x2:60%;--y2:100%"><i class="cur"></i><b style="font-size:13px">New invoice</b> <span class="chip p">5 fields need review</span>
+<div class="row t1"><span class="dim">Vendor</span><span>Sample Vendor</span></div>
+<div class="row t2"><span class="dim">Amount</span><span>$162.37</span></div>
+<div class="row t3"><span class="dim">Remit-to address</span><span><span class="chip r out">45%</span><span class="chip g t5" style="position:absolute;right:14px">Accepted</span></span></div>
+<div class="sug t4"><b>Suggestion</b> · 200 Example Ave, Suite 200<br><span class="btn hit" style="margin-top:6px">Accept</span> <span class="btn o">Edit</span> <span class="btn o">Dismiss</span></div>
+<div class="row t5"><span>Compliance: PO required</span><span class="chip r">Failed · explained</span></div>
+<div class="cap"><span class="c1 tag l">SUGGEST · form pre-filled</span><span class="c2 tag l">REVIEW · low confidence held</span><span class="c3 tag l">EXPLAIN · policy check</span></div></div>
+</div>
+</div></section>
+
+<section id="impact"><div class="w">
+<div class="k">What it adds up to</div>
+<h2>One assistant that knows the page it is on</h2>
+<p class="lead">The same small set of behaviours shows up in dashboards, imports, orders and invoices. That consistency is the product idea: know the page, say how sure it is, and hand every decision back.</p>
+<div class="grid">
+<div class="card"><h3>For the business</h3><p>A single AI direction across products, which makes roadmap, sales storytelling and customer training simpler.</p></div>
+<div class="card"><h3>For the team</h3><p>A shared pattern library and review rubric so designers ship AI features faster and with fewer trust issues.</p></div>
+<div class="card"><h3>For users</h3><p>Less hunting and re-keying, with visible confidence, explanations and control at every step.</p></div>
+</div>
+<div class="note"><b>About this case study.</b> Product name, branding, customer details and all people, vendor and financial data are replaced with generic placeholders. Screens are illustrative recreations. Figures such as counts and percentages are sample values from prototypes, not measured results.</div>
+</div></section>
+<footer class="w by">Dhanashree Chatrani · Senior Manager, Product Engineering</footer>
+</body>
+</html>
