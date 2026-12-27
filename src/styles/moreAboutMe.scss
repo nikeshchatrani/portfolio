@@ -75,7 +75,6 @@
       height: 100%;
       display: block;
       object-fit: cover;
-      object-position: center;
     }
 
     figcaption {
@@ -364,9 +363,6 @@
         font-size: var(--type-size-h1);
       }
 
-      .about-portrait .portrait-frame {
-        height: 360px;
-      }
     }
 
     .strengths-grid,
@@ -399,10 +395,6 @@
       .about-portrait {
         max-width: 430px;
 
-        .portrait-frame {
-          height: auto;
-          aspect-ratio: 4 / 5;
-        }
       }
     }
 
@@ -470,8 +462,9 @@
 .about-page {
   .about-hero {
     min-height: 520px;
-    grid-template-columns: minmax(0, 1fr) minmax(380px, 0.72fr);
-    gap: 44px;
+    // The text column is only as wide as its lines, so the photo sits close beside it.
+    grid-template-columns: minmax(0, 620px) minmax(300px, 430px);
+    gap: 64px;
     padding: 48px 0 58px;
 
     h1 {
@@ -489,9 +482,14 @@
     }
 
     .about-portrait .portrait-frame {
-      height: 390px;
+      // The photo's own proportions, so it shows in full.
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      aspect-ratio: 1117 / 1280;
+      margin-left: auto;
       border: 0;
-      border-radius: 240px 240px 18px 18px;
+      border-radius: 24px;
       box-shadow: none;
     }
 
@@ -750,6 +748,11 @@
 
 @media screen and (max-width: 900px) {
   .about-page {
+    .about-hero {
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 44px;
+    }
+
     .career-section,
     .principles-section,
     .strengths-section,
@@ -776,9 +779,8 @@
       grid-template-columns: 1fr;
 
       .about-portrait .portrait-frame {
-        height: auto;
-        aspect-ratio: 4 / 3.5;
-        border-radius: 160px 160px 16px 16px;
+        margin-left: 0;
+        border-radius: 16px;
       }
     }
 

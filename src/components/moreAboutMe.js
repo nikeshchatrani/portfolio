@@ -1,6 +1,6 @@
 import React from 'react';
 import '../styles/moreAboutMe.scss';
-import Portrait from '../img/aboutMe.png';
+import Portrait from '../img/about-page.jpeg';
 import Navigation from './navigation';
 
 function LineIcon({ name }) {

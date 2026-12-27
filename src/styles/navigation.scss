@@ -131,3 +131,75 @@
     }
   }
 }
+
+// Phones: "Let's talk" moves up beside the name, so every item fits without swiping, down to 320px wide.
+@media screen and (max-width: 500px) {
+  .site-header {
+    top: 0;
+    gap: 6px;
+    padding: 10px 20px 8px;
+
+    .site-name {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .site-navigation ul {
+      width: 100%;
+      justify-content: space-between;
+      gap: 0;
+
+      .page-link {
+        margin: 0;
+        padding: 8px clamp(3px, 2vw, 10px);
+      }
+
+      .resume-link {
+        margin: 0;
+        padding: 6px 10px;
+      }
+
+      li:last-child {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+      }
+
+      .talk-link {
+        min-height: 36px;
+        padding: 0 14px;
+      }
+    }
+  }
+}
+
+// The narrowest phones, and larger ones with the display zoomed in.
+@media screen and (max-width: 343px) {
+  .site-header {
+    padding-right: 14px;
+    padding-left: 14px;
+
+    .site-navigation ul {
+      a {
+        font-size: 11px;
+      }
+
+      .page-link {
+        padding: 8px 3px;
+      }
+
+      .resume-link {
+        padding: 6px 8px;
+      }
+
+      li:last-child {
+        right: 14px;
+      }
+
+      .talk-link {
+        font-size: 12px;
+      }
+    }
+  }
+}
