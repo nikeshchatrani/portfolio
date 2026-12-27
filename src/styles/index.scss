@@ -6,13 +6,22 @@
   --color-accent: #d9ff4b;
   --color-line: #bdbdb8;
   --color-sage: #e0dfda;
+  --content-max-width: 960px;
+  --content-gutter: 20px;
+  --font-family-base: "Inter", sans-serif;
+  --type-size-h1: clamp(32px, 6vw, 52px);
+  --type-size-h2: clamp(24px, 4vw, 32px);
+  --type-size-h3: 17px;
+  --type-size-body: 16px;
+  --type-size-lede: 18px;
+  --type-line-body: 1.55;
 }
 
 body {
   margin: 0;
   background-color: var(--color-paper);
   color: var(--color-ink);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-family-base);
   font-optical-sizing: auto;
   font-weight: normal;
   font-style: normal;
@@ -28,6 +37,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 a:focus-visible {

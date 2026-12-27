@@ -1,0 +1,12 @@
+.ai-page {
+  min-height: 100vh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+
+  .ai-study-frame {
+    width: 100%;
+    min-height: 100vh;
+    display: block;
+    border: 0;
+  }
+}

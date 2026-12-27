@@ -1,0 +1,371 @@
+// Additions to the Leadership page layout, shared by the case study pages.
+.leadership-page {
+  .lp-g3 {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .cs-g2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // Keeps the attribution at the bottom, level across cards of different quote lengths.
+  .cs-quote-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  // Pictures in the project case studies, shown at their own proportions.
+  .cs-figure.cs-image {
+    margin-top: 16px;
+
+    img {
+      width: 100%;
+      display: block;
+      box-sizing: border-box;
+      border: 1px solid var(--leadership-line);
+      border-radius: 14px;
+    }
+  }
+
+  .cs-narrow {
+    max-width: 440px;
+  }
+
+  .lp-grid > .cs-figure.cs-image,
+  .cs-photos .cs-figure.cs-image,
+  .cs-persona > .cs-figure.cs-image {
+    margin-top: 0;
+  }
+
+  .cs-top {
+    align-items: start;
+  }
+
+  .cs-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 6px 14px;
+      border: 1px solid var(--leadership-line);
+      border-radius: 99px;
+      background: var(--leadership-card);
+      font-size: 14px;
+    }
+  }
+
+  .cs-subhead {
+    margin: 26px 0 0;
+  }
+
+  .cs-persona {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .cs-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+
+    @media (min-width: 600px) {
+      flex-direction: row;
+
+      > div {
+        flex-basis: 0;
+        min-width: 0;
+      }
+    }
+  }
+
+  .cs-table {
+    overflow-x: auto;
+    border: 1px solid var(--leadership-line);
+    border-radius: 14px;
+    background: var(--leadership-card);
+
+    table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 12px 16px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    td {
+      color: var(--leadership-muted);
+    }
+
+    thead th {
+      background: var(--leadership-accent-bg);
+      color: var(--leadership-accent);
+    }
+
+    tbody tr {
+      border-top: 1px solid var(--leadership-line);
+    }
+  }
+
+  // Each project keeps the accent colour of its own brand.
+  &.cs-theme-wu {
+    --leadership-accent: #1b1b2a;
+    --leadership-accent-bg: #ffe34d;
+  }
+
+  &.cs-theme-moto {
+    --leadership-accent: #b84a08;
+    --leadership-accent-bg: #fdeade;
+  }
+
+  &.cs-theme-timesheet {
+    --leadership-accent: #15714a;
+    --leadership-accent-bg: #dff5e8;
+  }
+
+  .cs-block {
+    margin-top: 14px;
+  }
+
+  .cs-last {
+    margin-bottom: 0;
+  }
+
+  .cs-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--leadership-muted);
+    font-size: 14px;
+
+    li {
+      margin: 4px 0;
+    }
+  }
+
+  .cs-list-ink {
+    color: inherit;
+  }
+
+  .cs-figure {
+    min-width: 0;
+    margin: 0;
+
+    figcaption {
+      margin-top: 8px;
+      color: var(--leadership-muted);
+      font-size: 14px;
+    }
+
+    b {
+      color: var(--leadership-ink);
+    }
+
+    .cs-screen {
+      min-height: 164px;
+    }
+  }
+}
+
+@media (min-width: 721px) {
+  .leadership-page {
+    .lp-flow.cs-flow-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .lp-flow.cs-flow-6 {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .cs-g2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cs-persona {
+      grid-template-columns: 220px minmax(0, 1fr);
+    }
+  }
+}
+
+.cs-screen {
+  min-width: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid #e3e3ec;
+  border-radius: 14px;
+  background: #fff;
+  color: #1b1b2a;
+  font-size: 13px;
+  line-height: 1.4;
+
+  strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .cs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 0;
+    border-top: 1px solid #e3e3ec;
+  }
+
+  .cs-chip {
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: #ecebfb;
+    color: #5b4fd6;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+    white-space: nowrap;
+
+    &.ok { background: #e2f4ea; color: #1f7a4d; }
+    &.wip { background: #fdf0d5; color: #8a5a00; }
+    &.bad { background: #fbe9e5; color: #b4442f; }
+  }
+
+  .cs-bars {
+    height: 62px;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    margin-bottom: 10px;
+
+    i {
+      height: 55%;
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      background: #5b4fd6;
+    }
+
+    i:nth-child(2) { height: 85%; }
+    i:nth-child(3) { height: 42%; }
+    i:nth-child(4) { height: 100%; }
+    i:nth-child(5) { height: 68%; }
+  }
+
+  .cs-bubble {
+    margin: 0 24px 8px 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #ecebfb;
+
+    &.me {
+      margin: 0 0 8px 24px;
+      background: #5b4fd6;
+      color: #fff;
+    }
+  }
+
+  .cs-kpis {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+
+    span {
+      min-width: 0;
+      padding: 8px;
+      border-radius: 8px;
+      background: #f4f4f9;
+      color: #5f6072;
+      font-size: 11px;
+    }
+
+    b {
+      display: block;
+      color: #1b1b2a;
+      font-size: 16px;
+    }
+  }
+
+  .cs-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #e3e3ec;
+
+    span {
+      padding: 5px 12px;
+      border: 1px solid #e3e3ec;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .primary {
+      border-color: #5b4fd6;
+      background: #5b4fd6;
+      color: #fff;
+    }
+  }
+}
+
+// Compact version used in the work cards.
+.cs-preview {
+  height: 100%;
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #f0eee7;
+
+  .cs-screen {
+    flex: 1 1 0;
+    padding: 10px;
+    overflow: hidden;
+    border-radius: 10px;
+    font-size: 11px;
+
+    strong { margin-bottom: 6px; font-size: 11px; }
+    .cs-row { padding: 5px 0; }
+    .cs-chip { padding: 1px 6px; font-size: 9px; }
+    .cs-bars { height: 44px; margin-bottom: 6px; }
+    .cs-bubble { margin-bottom: 5px; padding: 5px 7px; font-size: 10px; }
+    .cs-bubble.me { margin-left: 8px; }
+    .cs-kpis { gap: 4px; margin-bottom: 6px; }
+    .cs-kpis span { padding: 5px; font-size: 9px; }
+    .cs-kpis b { font-size: 12px; }
+  }
+}
+
+.cs-frame {
+  width: 100%;
+  min-height: 100vh;
+  display: block;
+  border: 0;
+}
+
+// Three narrow cards per row leave less height, so the previews tighten to show everything in full.
+@media screen and (min-width: 1200px) and (max-width: 1439px) {
+  .project-disclosure .cs-preview {
+    padding: 8px;
+
+    .cs-screen {
+      padding: 7px 8px;
+      line-height: 1.25;
+
+      strong { margin-bottom: 4px; }
+      .cs-row { padding: 3px 0; }
+      .cs-actions { gap: 6px; padding-top: 5px; }
+      .cs-actions span { padding: 2px 9px; border-radius: 6px; }
+      .cs-kpis { grid-template-columns: 1.25fr 1fr 1fr; gap: 3px; margin-bottom: 5px; }
+      .cs-kpis span { padding: 4px 2px; font-size: 8px; letter-spacing: -0.2px; text-align: center; }
+      .cs-kpis b { font-size: 11px; }
+    }
+  }
+}

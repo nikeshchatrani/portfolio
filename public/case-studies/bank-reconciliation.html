@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Reconciliation — UX Case Study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.pg{background:#F6F7FB;color:#1B1F3B;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;padding:72px 24px 96px}
+.w{max-width:1040px;margin:0 auto}
+.eb{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2B3A8C}
+h1{font-weight:700;font-size:clamp(32px,6vw,52px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 16px}
+h2{font-weight:700;font-size:clamp(24px,4vw,32px);line-height:1.15;letter-spacing:-.01em;margin:8px 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;color:#363B58}
+section{margin-top:72px}
+.g{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.c{background:#fff;border:1px solid #DFE2EE;border-radius:12px;padding:20px}
+.k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5A6080;margin-bottom:4px}
+.c ul{margin:8px 0 0;padding-left:18px;color:#363B58}
+.big{font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:#2B3A8C}
+.q{background:#FBF3E2;border:1px solid #E8D5A8;border-radius:12px;padding:24px;font-size:20px;font-weight:600;line-height:1.3;color:#5C3D00;text-align:center}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;border-top:2px solid #2B3A8C;margin-top:24px}
+.tl div{padding:12px 8px 0}
+.tl b{display:block;font-size:15px}
+.tl span{font-size:13px;color:#5A6080}
+.win{background:#fff;border:1px solid #CBD0E3;border-radius:10px;overflow:hidden;font-size:12px;color:#1B1F3B}
+.bar{display:flex;gap:16px;padding:10px 14px;background:#EEF0F8;border-bottom:1px solid #DFE2EE;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr}
+.pane{padding:12px 14px}
+.pane+.pane{border-left:1px solid #DFE2EE}
+.r{display:grid;grid-template-columns:20px 1fr 70px 70px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #EEF0F8}
+.r i{display:block;width:12px;height:12px;border:1.5px solid #8A90B0;border-radius:3px}
+.r i.on{background:#2B3A8C;border-color:#2B3A8C}
+.r em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.ph{height:8px;background:#DFE2EE;border-radius:4px;width:70%}
+.ft{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#F6F7FB;border-top:1px solid #DFE2EE}
+.btn{background:#2B3A8C;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 12px Inter,sans-serif}
+.cap{font-size:14px;color:#363B58;margin-top:10px}
+.fld{margin:10px 0}
+.fld .ph{height:26px;width:100%;border:1px solid #CBD0E3;background:#fff;border-radius:6px}
+.sum{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EEF0F8}
+.ok{color:#17663A;font-weight:700}
+</style>
+<style>
+/* Small screens only: the source layout was drawn for a 1280px canvas. */
+@media(max-width:760px){
+.two{grid-template-columns:minmax(0,1fr)}.pane+.pane{border-left:0;border-top:1px solid #DFE2EE}
+.bar{flex-wrap:wrap}
+}
+</style>
+<style>
+/* "‹ Back" link above the heading. */
+.back-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;padding:4px 0;border-radius:6px;color:inherit;font:600 14px/20px Inter,sans-serif;text-decoration:none}
+.back-link svg{width:8px;height:12px}
+.back-link:hover{opacity:.6}.back-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+</style>
+</head>
+<body>
+<div class="pg">
+<div class="w">
+<header>
+<a class="back-link" href="/my-work" target="_top"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
+<div class="eb">ERP Financials</div>
+<h1>Bank Reconciliation: replacing a fragile legacy tool with a 0-to-1 foundation</h1>
+<p style="font-size:18px;max-width:760px">How I led design, hands-on, from discovery to launch for a ground-up rebuild of the reconciliation workflow, and cut month-end close time along the way.</p>
+<div class="g g3" style="margin-top:32px">
+<div class="c"><div class="k">Role</div>Product Design</div>
+<div class="c"><div class="k">Product</div>Bank Reconciliation, ERP Financials</div>
+<div class="c"><div class="k">Design and build</div>Sept 2024 – Jan 2025</div>
+<div class="c"><div class="k">Team</div>2 design · 3 PM (rotating) · 4 eng · 1 QA</div>
+<div class="c"><div class="k">Status</div>Legacy module fully replaced</div>
+<div class="c"><div class="k">Legacy</div>Reused as a reference pattern across the org</div>
+</div>
+</header>
+
+<section>
+<div class="eb">The problem</div>
+<h2>A critical surface that customers had outgrown</h2>
+<p>The legacy reconciliation tool was headed for full decommission and was one of the most fragile, most-escalated surfaces in the suite.</p>
+<div class="g g3">
+<div class="c"><h3>Churn risk</h3><p>At least one customer flagged reconciliation as a reason to leave; support and services were actively engaged.</p></div>
+<div class="c"><h3>Field warning</h3><p>Product marketing cautioned that continued underinvestment would become the product's weak point.</p></div>
+<div class="c"><h3>Top ask</h3><p>Named repeatedly across support, customer insights and services channels.</p></div>
+</div>
+<div class="q" style="margin-top:16px">“This is a first true 0-to-1 build: not an iteration, a foundation.”</div>
+</section>
+
+<section>
+<div class="eb">Goals and approach</div>
+<h2>Start with evidence, since there was no research baseline</h2>
+<p>Assigned in September 2024 with a March 2025 target, later extended as the true scope emerged, with general availability around August 2025. With no formal OKR, I set the approach myself.</p>
+<div class="g g3">
+<div class="c"><div class="k">Quantitative</div><p>Legacy usage analytics: where were people actually getting stuck?</p></div>
+<div class="c"><div class="k">Qualitative</div><p>Moderated testing and journey mapping to surface pain points and drop-off.</p></div>
+<div class="c"><div class="k">Success</div><p>Tracked via adoption, less manual work and faster reconciliation, then validated after launch.</p></div>
+</div>
+</section>
+
+<section>
+<div class="eb">Role, team and timeline</div>
+<h2>Hands-on design lead, start to finish</h2>
+<p>Discovery, interaction design and design QA, while representing product design on the financials roadmap council. A second designer joined about two months in as scope grew.</p>
+<div class="tl">
+<div><b>Sep ’24</b><span>Kickoff</span></div>
+<div><b>Oct ’24</b><span>Roadmap ratified</span></div>
+<div><b>Nov ’24</b><span>Research + Figma flow</span></div>
+<div><b>Dec–Jan</b><span>Build</span></div>
+<div><b>Feb ’25</b><span>Design QA audit</span></div>
+<div><b>Aug ’25</b><span>GA</span></div>
+</div>
+</section>
+
+<section>
+<div class="eb">Process</div>
+<h2>Three phases, run partly in parallel</h2>
+<div class="g g3">
+<div class="c"><h3>Discovery</h3><ul><li>Legacy usage analytics</li><li>Live walkthroughs with engineering</li><li>Competitive scan for reference, not benchmark</li></ul></div>
+<div class="c"><h3>Design and build</h3><ul><li>Foundation first: mapping, upload, matching</li><li>Design and engineering in parallel</li><li>Figma iterations shared directly in-ticket</li></ul></div>
+<div class="c"><h3>Validation and QA</h3><ul><li>Hypothesis testing on the working product</li><li>Full audit: shipped screens vs. Figma spec</li><li>Ongoing UX issue tracker post-release</li></ul></div>
+</div>
+</section>
+
+<section>
+<div class="eb">Key decisions</div>
+<h2>Three calls that shaped the outcome</h2>
+<div class="g g3">
+<div class="c"><h3>Getting fluent in an unfamiliar domain, fast</h3><p>Accounting wasn’t my background. I closed the gap through competitor research and close pairing with engineers, then scoped hard: functional foundation first, everything else as a prioritised backlog.</p></div>
+<div class="c"><h3>Defining “simple” differently</h3><p>A fair debate: my co-designer wanted maximum simplicity. I held that the redesign needed more configurable rules and matching logic than the legacy tool, without losing ease of use.</p></div>
+<div class="c"><h3>Shipping in parallel</h3><p>PM, design and engineering moved together from day one, which raised feasibility risk early. A working product reached users fast, and hypothesis testing steered the rest.</p></div>
+</div>
+</section>
+
+<section>
+<div class="eb">The solution</div>
+<h2>An end-to-end reconciliation flow</h2>
+<div class="g g4">
+<div class="c"><h3>Dashboard</h3><p>At-a-glance reconciliation status.</p></div>
+<div class="c"><h3>Manage accounts</h3><p>Bank-to-ledger account mapping.</p></div>
+<div class="c"><h3>Smart upload</h3><p>Auto column-mapping on repeat imports.</p></div>
+<div class="c"><h3>Auto-matching</h3><p>Rules engine with confidence scoring (high, medium, low).</p></div>
+<div class="c"><h3>Sub-transactions</h3><p>Split and batch transaction support.</p></div>
+<div class="c"><h3>In-flow journal entries</h3><p>Entries post straight to the ledger.</p></div>
+<div class="c"><h3>Audit trail</h3><p>Full history of matches, edits and entries.</p></div>
+<div class="c"><h3>Roles and reporting</h3><p>User management and reporting built in.</p></div>
+</div>
+
+<h3 style="margin-top:40px">Two-pane matching</h3>
+<div class="win" role="img" aria-label="Illustrative two-pane matching screen with ledger transactions on the left and bank transactions on the right">
+<div class="bar"><span>Dashboard</span><span>Reconciliation</span><span>Accounts</span><span>Reports</span><span>Settings</span></div>
+<div class="two">
+<div class="pane"><div class="k">Ledger transactions · Outstanding $100.00</div>
+<div class="r"><i></i><div class="ph"></div><span>12/23</span><em>$80.00</em></div>
+<div class="r"><i class="on"></i><div class="ph"></div><span>12/23</span><em>$20.00</em></div>
+<div class="r"><i></i><div class="ph"></div><span>12/23</span><em>($20.00)</em></div>
+<div class="r"><i></i><div class="ph"></div><span>12/24</span><em>$25.00</em></div></div>
+<div class="pane"><div class="k">Bank transactions</div>
+<div class="r"><i></i><div class="ph"></div><span>12/24</span><em>$80.00</em></div>
+<div class="r"><i class="on"></i><div class="ph"></div><span>12/23</span><em>$20.00</em></div>
+<div class="r"><i></i><div class="ph"></div><span>12/23</span><em>($20.00)</em></div>
+<div class="r"><i></i><div class="ph"></div><span>12/24</span><em>$25.00</em></div></div>
+</div>
+<div class="ft"><span>Selected sub-total $20.00 · Difference $0.00</span><button class="btn">Match</button></div>
+</div>
+<p class="cap"><b>Two-pane matching.</b> Ledger and bank transactions side by side, with live sub-totals and one-click Match once a selection is made.</p>
+
+<div class="g g3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:32px">
+<div>
+<div class="win" role="img" aria-label="Illustrative guided setup panel"><div class="bar">Guided setup</div><div class="pane">
+<div class="fld"><div class="k">Statement start date</div><div class="ph"></div></div>
+<div class="fld"><div class="k">Opening balances</div><div class="ph"></div></div>
+<div class="fld"><div class="k">Documents</div><div class="ph"></div></div>
+<div class="ft" style="margin:12px -14px -12px"><span>Step 1 of 3</span><button class="btn">Continue</button></div></div></div>
+<p class="cap"><b>Guided setup.</b> Start date, account balances and documents in one side panel.</p>
+</div>
+<div>
+<div class="win" role="img" aria-label="Illustrative reconciliation summary"><div class="bar">Reconciliation summary</div><div class="pane">
+<div class="sum"><span>Bank balance</span><b>$10,250.00</b></div>
+<div class="sum"><span>Ledger balance</span><b>$10,250.00</b></div>
+<div class="sum"><span>Difference</span><span class="ok">$0.00</span></div>
+<div class="ft" style="margin:12px -14px -12px"><span>Ready to finalise</span><button class="btn">Reconcile</button></div></div></div>
+<p class="cap"><b>Reconciliation summary.</b> Bank, ledger and book balances roll up to a $0.00 difference.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="eb">Impact and results</div>
+<h2>Faster close, and a pattern others reused</h2>
+<div class="g g3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="c"><div class="big">~50%</div><div class="k" style="margin-top:8px">Faster reconciliation, one customer</div></div>
+<div class="c"><div class="big">7–8 days</div><div class="k" style="margin-top:8px">Month-end close, down from 10</div></div>
+</div>
+<div class="q" style="margin:16px 0">“I don’t have any, I’m literally just amazed.”<div style="font:13px Inter,sans-serif;color:#6B4A0A;margin-top:8px">Prospect, live demo reaction to auto-matching</div></div>
+<div class="g g3">
+<div class="c"><h3>No more spreadsheets</h3><p>Multiple customers moved reconciliation fully into the ERP.</p></div>
+<div class="c"><h3>Earned trust</h3><p>Prospects consistently wanted to test it on their own data before buying in, a healthy sign.</p></div>
+<div class="c"><h3>Design-system legacy</h3><p>The audit-trail pattern became the reference for platform-wide audit logging, and the UI helped shape the shared design system.</p></div>
+</div>
+</section>
+
+<section>
+<div class="eb">Learnings and what’s next</div>
+<h2>Foundation first, validate as you go</h2>
+<div class="g g3">
+<div class="c"><h3>Domain first</h3><ul><li>The hardest part wasn’t UI, it was accounting fluency</li><li>Closed via competitor research and engineering pairing</li></ul></div>
+<div class="c"><h3>Foundation, then priorities</h3><ul><li>Shipped the core loop first</li><li>Sequenced the rest as backlog, not scope creep</li></ul></div>
+<div class="c"><h3>Validate as you go</h3><ul><li>Parallel tracks raised feasibility risk early</li><li>Hypothesis testing beat waiting for certainty</li></ul></div>
+</div>
+<p style="margin-top:20px">That rhythm now shapes how I scope every 0-to-1 project. Its patterns, especially the audit trail and confidence-scored matching, still echo across the product line.</p>
+</section>
+</div>
+</div>
+</body>
+</html>

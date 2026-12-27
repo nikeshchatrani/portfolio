@@ -1,8 +1,7 @@
 .hero-section {
-  width: min(100% - 112px, 1320px);
-  min-height: 690px;
+  width: min(calc(100% - var(--content-gutter) - var(--content-gutter)), var(--content-max-width));
   margin: 0 auto;
-  padding: 82px 0 96px;
+  padding: 40px 0 48px;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(350px, 0.65fr);
   align-items: center;
@@ -16,7 +15,7 @@
   .section-eyebrow {
     margin: 0 0 26px;
     color: var(--color-muted);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
     line-height: 1.7;
@@ -25,11 +24,11 @@
   h1 {
     margin: 0;
     color: var(--color-ink);
-    font-family: "Space Grotesk", sans-serif;
-    font-size: clamp(52px, 5.4vw, 78px);
+    font-family: var(--font-family-base);
+    font-size: var(--type-size-h1);
     font-weight: 700;
-    letter-spacing: -3.2px;
-    line-height: 0.99;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
 
     span {
       display: inline-block;
@@ -44,9 +43,9 @@
     max-width: 640px;
     margin: 28px 0 0;
     color: var(--color-ink);
-    font-size: clamp(18px, 2vw, 24px);
-    font-weight: 500;
-    line-height: 1.55;
+    font-size: var(--type-size-lede);
+    font-weight: 400;
+    line-height: var(--type-line-body);
   }
 
   .hero-actions {
@@ -90,7 +89,7 @@
     width: 100%;
     max-width: 460px;
     justify-self: end;
-    padding: 30px 12px 54px;
+    padding: 24px 12px;
   }
 
   .hero-card {
@@ -128,8 +127,8 @@
 
   .portrait-name {
     margin: 20px 8px 0;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 28px;
+    font-family: var(--font-family-base);
+    font-size: var(--type-size-h3);
     font-weight: 700;
     letter-spacing: -0.7px;
   }
@@ -140,64 +139,17 @@
     font-size: 15px;
   }
 
-  .availability-card {
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    right: -2px;
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    padding: 15px 18px;
-    border-radius: 14px;
-    background-color: var(--color-accent);
-    box-shadow: 0 8px 26px rgba(21, 21, 21, 0.12);
-
-    strong,
-    small {
-      display: block;
-    }
-
-    strong {
-      font-size: 14px;
-    }
-
-    small {
-      margin-top: 4px;
-      font-size: 11px;
-    }
-  }
-
-  .status-dot {
-    width: 9px;
-    height: 9px;
-    flex: none;
-    margin-top: 4px;
-    border-radius: 50%;
-    background-color: var(--color-ink);
-  }
-
-  .experience-note {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    color: var(--color-muted);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-  }
 }
 
 @media screen and (max-width: 900px) {
   .hero-section {
-    min-height: auto;
     grid-template-columns: minmax(0, 1fr) minmax(270px, 0.78fr);
     gap: 34px;
-    padding: 68px 0 82px;
+    padding: 40px 0 48px;
 
     h1 {
-      font-size: clamp(48px, 7vw, 70px);
-      letter-spacing: -2.6px;
+      font-size: var(--type-size-h1);
+      letter-spacing: -0.02em;
     }
 
     .hero-description {
@@ -211,7 +163,7 @@
     width: calc(100% - 40px);
     grid-template-columns: 1fr;
     gap: 42px;
-    padding: 58px 0 64px;
+    padding: 36px 0 32px;
 
     .hero-eyebrow {
       margin-bottom: 20px;
@@ -220,8 +172,8 @@
     }
 
     h1 {
-      font-size: clamp(46px, 12vw, 68px);
-      letter-spacing: -2.4px;
+      font-size: var(--type-size-h1);
+      letter-spacing: -0.02em;
     }
 
     .hero-description {
@@ -235,9 +187,6 @@
       padding-right: 8px;
     }
 
-    .availability-card {
-      right: -4px;
-    }
   }
 }
 

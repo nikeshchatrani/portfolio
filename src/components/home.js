@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom/cjs/react-router-dom.min';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import Container from '@material-ui/core/Container';
@@ -23,19 +23,19 @@ const companies = [
 const leadershipPrinciples = [
   {
     title: 'Own the product',
-    description: 'Concept, user stories, roadmap and ship-room calls. I carry outcomes, not just screens.'
+    description: 'Shape strategy, customer needs and outcomes, not just screens.'
   },
   {
-    title: 'Build the team',
-    description: 'End-to-end ownership and clear role profiles help people grow as teams scale.'
+    title: 'Build high-performing teams',
+    description: 'Hire, mentor and empower teams to move with clarity.'
   },
   {
-    title: 'Govern the system',
-    description: 'One pattern library across product suites, with design debt and accessibility addressed together.'
+    title: 'Scale systems & experiences',
+    description: 'Build design systems and ways of working that scale.'
   },
   {
     title: 'Build with AI',
-    description: 'AI across research, prototyping, code and testing, with designers shipping alongside engineers.'
+    description: 'Use AI responsibly across research, prototyping and delivery.'
   }
 ];
 
@@ -54,16 +54,46 @@ const customerQuotes = [
   }
 ];
 
-const skills = [
-  'Product and design leadership',
-  'Product ownership and roadmaps',
-  'Team building and coaching',
-  'AI-enabled delivery',
-  'Design systems',
-  'Customer research',
-  'Accessibility and inclusive design',
-  'Figma · Cursor · Claude'
-];
+function LeadershipIcon({ index }) {
+  if (index === 0) {
+    return (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M31.7 7.2c5.7-2.1 8.9-1.2 9.1-.9.3.3 1.1 3.5-.9 9.1-2.2 6-7.4 10.9-13.3 13.8l-8.9-8.9C20.7 14.6 25.7 9.4 31.7 7.2Z" />
+        <circle cx="29.8" cy="17.3" r="4" />
+        <path d="M17.7 20.3l-7.3 1.4-4 6.1 9.8-.4M26.7 29.3l-1.4 7.3-6.1 4 .4-9.8M15.7 32.3l-5.1 5.1M12.8 23.1l-5.1 5.1M31.7 16.3l7.6-7.6" />
+      </svg>
+    );
+  }
+
+  if (index === 1) {
+    return (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="14" r="6" />
+        <circle cx="10" cy="18" r="4.5" />
+        <circle cx="38" cy="18" r="4.5" />
+        <path d="M15.5 37v-4.5c0-5.6 3.8-9.5 8.5-9.5s8.5 3.9 8.5 9.5V37H15.5Z" />
+        <path d="M3.5 34.5v-2.8c0-4 2.7-6.7 6.5-6.7 2.1 0 3.8.7 5 2M44.5 34.5v-2.8c0-4-2.7-6.7-6.5-6.7-2.1 0-3.8.7-5 2" />
+      </svg>
+    );
+  }
+
+  if (index === 2) {
+    return (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 6 42 14 24 22 6 14 24 6Z" />
+        <path d="M6 22l18 8 18-8M6 30l18 8 18-8" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="13" y="13" width="22" height="22" rx="4" />
+      <rect x="20" y="20" width="8" height="8" rx="1.5" />
+      <path d="M17 7v6M24 7v6M31 7v6M17 35v6M24 35v6M31 35v6M7 17h6M7 24h6M7 31h6M35 17h6M35 24h6M35 31h6" />
+    </svg>
+  );
+}
 
 function Home() {
   const location = useLocation();
@@ -71,12 +101,11 @@ function Home() {
   const portfolio = useRef(null);
   const contactUs = useRef(null);
   const leadership = useRef(null);
+  const hasOpened = useRef(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     let target;
-    if (location.pathname === '/my-work') {
-      target = portfolio;
-    } else if (location.pathname === '/contact-us') {
+    if (location.pathname === '/contact-us') {
       target = contactUs;
     } else if (location.hash === '#top') {
       target = top;
@@ -85,25 +114,31 @@ function Home() {
     }
 
     if (target && target.current) {
+      // Leave room for the menu, which stays at the top of the window.
+      const header = document.querySelector('.site-header');
+      const menuHeight = header.offsetHeight + parseFloat(getComputedStyle(header).top);
       window.scrollTo({
-        top: target.current.offsetTop,
+        top: target === top ? 0 : target.current.offsetTop - menuHeight,
         left: target.current.offsetLeft,
-        behavior: 'smooth'
+        // Glide only when already on this page; arriving from another page goes straight there.
+        behavior: hasOpened.current ? 'smooth' : 'instant'
       });
     }
+    hasOpened.current = true;
   }, [location]);
 
   return (
-    <div className="app">
+    <div className="app home-page">
       <React.Fragment>
         <CssBaseline />
-        <Container maxWidth={false} disableGutters={true}>
+        <Container className="home-content" maxWidth={false} disableGutters={true}>
+          <Navigation />
           <div ref={top} id="top">
-            <Navigation />
             <AboutMe />
           </div>
 
-          <div className="company-band" aria-label="Organizations I have worked with">
+          <div className="company-band" aria-label="Companies and clients">
+            <p className="company-label" aria-hidden="true">Companies and clients</p>
             <div className="company-track">
               <div className="company-list">
                 {companies.map(company => <span key={company}>{company}<i aria-hidden="true">✦</i></span>)}
@@ -116,31 +151,39 @@ function Home() {
 
           <section className="impact-section" aria-label="Selected career highlights">
             <div className="impact-item">
-              <strong>6</strong>
-              <span>product suites brought into one ERP experience</span>
+              <strong>$70M+</strong>
+              <span>ARR influenced through product strategy and delivery</span>
             </div>
             <div className="impact-item">
-              <strong>~2 months</strong>
-              <span>from concept to a live product</span>
+              <strong>10 / 18</strong>
+              <span>Design team talent hired and developed</span>
             </div>
             <div className="impact-item">
-              <strong>7–10</strong>
-              <span>person product and design team built from the ground up</span>
+              <strong>6+</strong>
+              <span>Product areas led across enterprise products</span>
+            </div>
+            <div className="impact-item">
+              <strong>~ 3 months</strong>
+              <span>From concept to delivery</span>
             </div>
           </section>
 
           <Portfolio ele={portfolio} />
 
           <section ref={leadership} id="lead" className="leadership-section" aria-labelledby="leadership-title">
-            <p className="section-eyebrow">HOW I LEAD</p>
-            <h2 id="leadership-title">Product owner, team builder, system governor.</h2>
+            <div className="leadership-intro">
+              <div>
+                <p className="section-eyebrow">FROM DESIGNING EXPERIENCES TO BUILDING WHAT'S NEXT.</p>
+                <h2 id="leadership-title">How I Lead</h2>
+              </div>
+            </div>
             <div className="leadership-list">
               {leadershipPrinciples.map((principle, index) => (
-                <article className="leadership-row" key={principle.title}>
-                  <div className="leadership-heading">
-                    <span className="leadership-number">{String(index + 1).padStart(2, '0')}</span>
-                    <h3>{principle.title}</h3>
-                  </div>
+                <article className="leadership-card" key={principle.title}>
+                  <span className="leadership-icon">
+                    <LeadershipIcon index={index} />
+                  </span>
+                  <h3>{principle.title}</h3>
                   <p>{principle.description}</p>
                 </article>
               ))}
@@ -155,7 +198,7 @@ function Home() {
                 <p id="voices-title">
                   Over the past year, Dhanashree built a strong UX team from the
                   ground up and led them to deliver outstanding work, especially
-                  on the ERP program.
+                  on the ERP programme.
                 </p>
                 <footer>Senior leadership feedback</footer>
               </blockquote>
@@ -167,28 +210,6 @@ function Home() {
                   <figcaption>{item.attribution}</figcaption>
                 </figure>
               ))}
-            </div>
-          </section>
-
-          <section className="markets-section" aria-labelledby="markets-title">
-            <p className="section-eyebrow">WHERE I HAVE BUILT</p>
-            <h2 id="markets-title">Built across markets, with a practice to match.</h2>
-            <div className="markets-grid">
-              <article className="market-card market-overview">
-                <h3>Built across markets</h3>
-                <p>
-                  From UK banking and enterprise portals to global money
-                  transfer and government software, I have led products for
-                  people in very different contexts and levels of digital confidence.
-                </p>
-                <p>English, Hindi and Marathi fluent; working German.</p>
-              </article>
-              <article className="market-card market-skills">
-                <h3>Skills and practice</h3>
-                <ul>
-                  {skills.map(skill => <li key={skill}>{skill}</li>)}
-                </ul>
-              </article>
             </div>
           </section>
 
